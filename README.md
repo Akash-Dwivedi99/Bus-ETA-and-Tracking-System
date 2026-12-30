@@ -4,9 +4,6 @@ A Flask and MySQL campus bus tracker. Students can view buses, route stops, and 
 
 The sign-in page is a demo role selector. It does not create accounts or authenticate users. Keep this project on localhost or a controlled development network until real authentication and authorization are implemented.
 
-## Resume-ready summary
-
-Built a campus bus tracking web app with student, driver, and admin views. Drivers share GPS during a trip, students see bus locations and a basic ETA on a map, and admins manage buses, routes, and stops. The browser uses HTML, CSS, and JavaScript; Flask provides the API; MySQL stores application data; Leaflet and OpenStreetMap display the map.
 
 ## How to explain the system
 
