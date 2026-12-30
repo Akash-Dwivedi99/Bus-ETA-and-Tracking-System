@@ -18,9 +18,7 @@ DB_CONFIG = {
     "database": os.getenv("BUS_DB_NAME", "bus_tracker"),
 }
 
-# Average bus speed used for ETA estimation when no historical
-# speed/trip data exists yet (see Phase 6 in the build guide for the
-# future ML-based version of this).
+# Average bus speed used by the simple distance-based ETA calculation.
 AVG_SPEED_KMPH = 25
 
 # A stop counts as "reached" once the bus is within this many km of it.
@@ -33,4 +31,3 @@ APP_ENV = os.getenv("APP_ENV", "development").lower()
 TRUSTED_PROXY_HOPS = int(os.getenv("TRUSTED_PROXY_HOPS", "0"))
 APP_ORIGIN = os.getenv("APP_ORIGIN", f"http://127.0.0.1:{PORT}")
 SECRET_KEY = os.getenv("SECRET_KEY", "")
-RATELIMIT_STORAGE_URI = os.getenv("RATELIMIT_STORAGE_URI", "memory://")

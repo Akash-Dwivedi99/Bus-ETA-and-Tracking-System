@@ -51,8 +51,7 @@ INSERT INTO stops (route_id, name, lat, lng, stop_order) VALUES
     (1, 'Clock Tower',    30.3256, 78.0437, 2),
     (1, 'ISBT',           30.2881, 77.9990, 3);
 
--- Starting GPS point so /api/bus-location doesn't 404 before a driver
--- or the simulate_movement.py script sends real updates.
+-- Starting GPS point so /api/bus-location has data before a driver sends updates.
 INSERT INTO bus_locations (bus_id, lat, lng, recorded_at)
 VALUES ('bus-1', 30.3426, 77.9250, NOW());
 

@@ -10,23 +10,23 @@
 
 .panel,
 .auth-layout,
-.route-art,
+.route-diagram,
 .auth-card,
 .legal-content,
 .landing-info article,
 .table-shell,
 .add-form,
-.eta-hero,
+.eta-card,
 .distance-card,
 .trip-control,
-.gps-readout,
-.trip-stats,
+.gps-status-card,
+.trip-summary-card,
 .direction-row {
   box-shadow: var(--shadow-card), var(--clay-inset);
 }
 
 .auth-layout,
-.route-art,
+.route-diagram,
 .legal-content,
 .landing-info article {
   border: 1px solid var(--line);
@@ -84,7 +84,7 @@ select.control:focus {
   background: var(--panel);
 }
 
-.route-art,
+.route-diagram,
 .panel,
 .auth-card,
 .landing-info article,
@@ -95,7 +95,7 @@ select.control:focus {
 
 @media (hover: hover) {
   .panel:hover,
-  .route-art:hover,
+  .route-diagram:hover,
   .landing-info article:hover {
     border-color: #354650;
     box-shadow: 10px 10px 22px rgba(0, 0, 0, .3), -7px -7px 16px rgba(38, 53, 62, .28), var(--clay-inset);
@@ -108,7 +108,7 @@ select.control:focus {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .route-art,
+  .route-diagram,
   .panel,
   .auth-card,
   .landing-info article,

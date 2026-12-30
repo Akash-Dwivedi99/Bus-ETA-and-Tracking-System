@@ -23,7 +23,7 @@ class BusApiTests(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 400)
 
-    @patch("backend.routes.buses.list_buses", return_value=[
+    @patch("backend.routes.admin.list_buses", return_value=[
         {"id": "bus-1", "bus_number": "Bus 01", "route_name": "Test Route"}
     ])
     def test_bus_list_returns_service_data(self, _list_buses):

@@ -4,7 +4,7 @@ Driver blueprint — everything the driver page's "Start Trip" and
 """
 
 from flask import Blueprint, request, jsonify
-from backend.services.location_service import record_location
+from backend.services.tracking_service import record_location
 from backend.services.trip_service import toggle_direction
 
 driver_bp = Blueprint("driver", __name__)

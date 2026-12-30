@@ -4,6 +4,19 @@ A Flask and MySQL campus bus tracker. Students can view buses, route stops, and 
 
 The sign-in page is a demo role selector. It does not create accounts or authenticate users. Keep this project on localhost or a controlled development network until real authentication and authorization are implemented.
 
+## Resume-ready summary
+
+Built a campus bus tracking web app with student, driver, and admin views. Drivers share GPS during a trip, students see bus locations and a basic ETA on a map, and admins manage buses, routes, and stops. The browser uses HTML, CSS, and JavaScript; Flask provides the API; MySQL stores application data; Leaflet and OpenStreetMap display the map.
+
+## How to explain the system
+
+1. A driver starts a trip and the browser reads GPS coordinates.
+2. JavaScript sends those coordinates to a Flask endpoint.
+3. Flask stores the location in MySQL.
+4. The student page requests the latest location every five seconds and updates the map marker and stop information.
+
+The current ETA uses distance and a configured average speed. This project does not use an ML model.
+
 ## Requirements
 
 - Python 3.11 or later
@@ -65,7 +78,7 @@ Invoke-RestMethod -Uri "http://127.0.0.1:5000/api/buses"
 | GET | `/api/buses` | List buses and route names |
 | GET | `/api/routes` | List routes |
 | GET | `/api/bus-location?bus_id=...` | Get latest location, route stops, and ETA |
-| POST | `/api/bus-location` | Store a driver location update |
+| POST | `/api/update-location` | Store a driver location update |
 | POST | `/api/buses/<id>/toggle-direction` | Switch a bus to its paired route |
 | GET | `/healthz` | Check Flask process status |
 | GET | `/readyz` | Check MySQL connection |

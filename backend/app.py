@@ -14,16 +14,14 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from backend.config import (  # noqa: E402
-    APP_ENV, APP_ORIGIN, DB_CONFIG, DEBUG, PORT, RATELIMIT_STORAGE_URI,
+from backend.config import (
+    APP_ENV, APP_ORIGIN, DB_CONFIG, DEBUG, PORT,
     SECRET_KEY, TRUSTED_PROXY_HOPS,
 )
-from backend.routes.auth import auth_bp  # noqa: E402
-from backend.routes.student import student_bp  # noqa: E402
-from backend.routes.driver import driver_bp  # noqa: E402
-from backend.routes.buses import buses_bp  # noqa: E402
-from backend.routes.routes import routes_bp  # noqa: E402
-from backend.routes.tracking import tracking_bp  # noqa: E402
+from backend.routes.auth import auth_bp
+from backend.routes.student import student_bp
+from backend.routes.driver import driver_bp
+from backend.routes.admin import admin_bp
 
 FRONTEND_DIR = PROJECT_ROOT / "frontend"
 app = Flask(__name__, static_folder=str(FRONTEND_DIR), static_url_path="")
@@ -47,7 +45,6 @@ app.config.update(
     SECRET_KEY=SECRET_KEY or secrets.token_hex(32),
     APP_ENV=APP_ENV,
     APP_ORIGIN=APP_ORIGIN,
-    RATELIMIT_STORAGE_URI=RATELIMIT_STORAGE_URI,
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
     SESSION_COOKIE_SECURE=APP_ENV == "production",
@@ -94,7 +91,16 @@ def add_security_headers(response):
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
     response.headers.setdefault("X-Frame-Options", "DENY")
-    response.headers.setdefault("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'")
+    response.headers.setdefault(
+        "Content-Security-Policy",
+        "default-src 'self'; "
+        "img-src 'self' data: blob: https://*.tile.openstreetmap.org https://cdnjs.cloudflare.com; "
+        "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; "
+        "script-src 'self' https://cdnjs.cloudflare.com; "
+        "font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com; "
+        "connect-src 'self' https://*.tile.openstreetmap.org; "
+        "object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+    )
     if APP_ENV == "production":
         response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
     return response
@@ -105,7 +111,7 @@ def database_unavailable(_error):
     return jsonify({"error": "Database unavailable. Start MySQL and check BUS_DB_* settings."}), 503
 
 
-for blueprint in (auth_bp, student_bp, driver_bp, buses_bp, routes_bp, tracking_bp):
+for blueprint in (auth_bp, student_bp, driver_bp, admin_bp):
     app.register_blueprint(blueprint)
 
 

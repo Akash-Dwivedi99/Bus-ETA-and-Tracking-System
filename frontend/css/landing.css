@@ -52,7 +52,7 @@
 .landing-details p { color: var(--muted); font-size: 11px; line-height: 1.6; }
 .landing-details strong { color: var(--paper); font-size: 12px; font-weight: 600; }
 
-.route-art {
+.route-diagram {
   position: relative;
   padding: 17px 20px 15px;
   min-width: 0;
@@ -62,8 +62,8 @@
   box-shadow: 0 26px 70px rgba(0, 0, 0, .28);
   animation: art-arrive .7s .12s cubic-bezier(.2, .7, .3, 1) both;
 }
-.route-art-head, .route-art-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-.route-art-code { color: var(--muted-dim); font-size: 9px; letter-spacing: .08em; }
+.route-diagram-head, .route-diagram-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.route-diagram-code { color: var(--muted-dim); font-size: 9px; letter-spacing: .08em; }
 .route-stage { padding: 16px 0 8px; overflow: hidden; }
 .route-drawing { width: 100%; height: auto; overflow: visible; }
 .map-grid { fill: none; stroke: #233039; stroke-width: 1; opacity: .55; }
@@ -74,9 +74,9 @@
 .route-bus rect { fill: var(--signal); stroke: var(--signal); stroke-width: 1.5; }
 .route-bus path { fill: none; stroke: var(--signal-ink); stroke-width: 2; stroke-linecap: square; }
 .route-drawing text { fill: #829194; font: 9px 'JetBrains Mono', monospace; letter-spacing: .1em; }
-.route-art-foot { padding-top: 13px; border-top: 1px solid var(--line-soft); color: var(--muted-dim); font-size: 10px; }
-.route-art-mark { color: var(--signal); font: 12px 'JetBrains Mono', monospace; }
-.route-art-mark svg { display: block; width: 15px; height: 15px; }
+.route-diagram-foot { padding-top: 13px; border-top: 1px solid var(--line-soft); color: var(--muted-dim); font-size: 10px; }
+.route-diagram-mark { color: var(--signal); font: 12px 'JetBrains Mono', monospace; }
+.route-diagram-mark svg { display: block; width: 15px; height: 15px; }
 @keyframes route-flow { to { stroke-dashoffset: -104; } }
 @keyframes art-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -110,7 +110,7 @@
 @media (max-width: 900px) {
   .landing-main { grid-template-columns: 1fr; gap: 42px; padding: 58px 0; }
   .landing-copy { max-width: 680px; }
-  .route-art { width: 100%; max-width: 700px; }
+  .route-diagram { width: 100%; max-width: 700px; }
   .landing-details { margin-top: 42px; }
 }
 @media (max-width: 560px) {
@@ -123,7 +123,7 @@
   .landing-actions { align-items: flex-start; flex-direction: column; }
   .landing-details { grid-template-columns: 1fr; gap: 13px; margin-top: 35px; }
   .landing-details > div { align-items: center; }
-  .route-art { padding: 13px; }
+  .route-diagram { padding: 13px; }
   .route-drawing text { font-size: 10px; }
   .landing-footer { flex-direction: column; }
   .landing-info { grid-template-columns: 1fr; gap: 23px; margin-bottom: 32px; }
